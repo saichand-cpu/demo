@@ -1,0 +1,250 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QNIQUE MMA ACADEMY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0a0a0f;color:white;}
+
+/* NAVBAR */
+nav{
+position:fixed;width:100%;top:0;
+display:flex;justify-content:space-between;
+padding:15px 20px;background:rgba(0,0,0,0.8);
+z-index:1000;
+}
+
+nav h2{color:red;}
+
+/* MENU */
+.menu{display:flex;gap:20px;}
+.menu li{list-style:none;cursor:pointer;}
+
+/* MOBILE MENU */
+.menu-btn{display:none;font-size:25px;cursor:pointer;}
+
+@media(max-width:768px){
+.menu{
+display:none;
+flex-direction:column;
+background:black;
+position:absolute;
+top:60px;right:20px;
+padding:20px;
+}
+.menu.active{display:flex;}
+.menu-btn{display:block;}
+}
+
+/* HERO SLIDER */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background-size:cover;
+background-position:center;
+transition:1s;
+}
+
+.hero h1{font-size:45px;color:red;}
+.hero button{
+margin-top:20px;padding:12px 25px;
+background:red;border:none;color:white;
+border-radius:30px;cursor:pointer;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+margin:30px;padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+/* FOUNDER */
+.founder{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.founder img{width:250px;border-radius:20px;}
+
+/* GALLERY */
+.gallery{
+display:flex;flex-wrap:wrap;
+gap:10px;justify-content:center;
+}
+.gallery img{
+width:200px;border-radius:10px;
+transition:0.4s;
+}
+.gallery img:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px red;
+}
+
+/* BUTTON */
+.btn{
+padding:12px 25px;
+background:green;
+border:none;
+color:white;
+border-radius:25px;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* FLOAT */
+.whatsapp,.map{
+position:fixed;right:20px;
+padding:15px;border-radius:50%;
+color:white;font-weight:bold;
+}
+.whatsapp{bottom:20px;background:green;}
+.map{bottom:80px;background:blue;}
+
+/* FOOTER */
+footer{
+background:black;padding:10px;
+text-align:center;
+}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(50px);transition:1s;}
+.reveal.active{opacity:1;transform:translateY(0);}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h2>QNIQUE MMA</h2>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<ul class="menu" id="menu">
+<li>Home</li>
+<li>Training</li>
+<li>Gallery</li>
+<li>Contact</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<h1>QNIQUE TAEKWONDO MMA ACADEMY</h1>
+<p>"Be water, my friend."</p>
+<button onclick="scrollToForm()">Join Now</button>
+</section>
+
+<!-- FOUNDER -->
+<section class="card reveal">
+<div class="founder">
+<img src="https://via.placeholder.com/300x350.png?text=Grand+Master">
+<div>
+<h2>Grand Master Rajesh</h2>
+<p>23+ years experience. Builds champions.</p>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery reveal">
+<img src="https://img.freepik.com/free-photo/full-shot-woman-practicing-taekwondo_23-2150260490.jpg">
+<img src="https://roppongi.fr/wp-content/uploads/Japanese_martial_arts-1024x1024.png">
+<img src="https://p2.piqsels.com/preview/781/379/741/mixed-martial-arts-sport-kick-shooto.jpg">
+<img src="https://cdn.mediaplaynews.com/wp-content/uploads/2023/06/enter-the-dragon_3NDozI.jpg">
+</section>
+
+<!-- FORM -->
+<section id="form" class="card reveal">
+<h2>Apply Now</h2>
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="Name" required><br><br>
+<input type="text" id="age" placeholder="Age" required><br><br>
+<input type="text" id="phone" placeholder="Phone" required><br><br>
+
+<button type="submit" class="btn">Apply</button>
+</form>
+
+<!-- PAYMENT BUTTON -->
+<br>
+<button class="btn" onclick="payNow()">Pay Admission Fee</button>
+
+</section>
+
+<!-- CONTACT -->
+<section class="card reveal">
+<h2>Contact</h2>
+<p>📞 9133444406</p>
+<a href="https://wa.me/919949956971">WhatsApp</a>
+</section>
+
+<!-- FLOAT -->
+<a href="https://wa.me/919949956971" class="whatsapp">W</a>
+<a href="https://maps.app.goo.gl/wTDZwvVKvGnezcVA9" class="map">M</a>
+
+<footer>Designed by SAICHAND</footer>
+
+<script>
+
+/* MOBILE MENU */
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+/* HERO SLIDER */
+let images=[
+"https://images.unsplash.com/photo-1544739313-3b3f5486b1f3",
+"https://images.unsplash.com/photo-1599058917212-d750089bc07e",
+"https://images.unsplash.com/photo-1605296867424-35fc25c9212a"
+];
+
+let i=0;
+function slider(){
+document.getElementById("hero").style.backgroundImage="url("+images[i]+")";
+i=(i+1)%images.length;
+}
+setInterval(slider,3000);
+
+/* SCROLL */
+function scrollToForm(){
+document.getElementById("form").scrollIntoView();
+}
+
+/* WHATSAPP */
+function sendWhatsApp(){
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let phone=document.getElementById("phone").value;
+
+let msg="New Student:%0A"+name+"%0A"+age+"%0A"+phone;
+window.open("https://wa.me/919949956971?text="+msg);
+}
+
+/* PAYMENT (UPI) */
+function payNow(){
+window.open("upi://pay?pa=949956971@ybl&pn=QNIQUE MMA&am=500");
+}
+
+/* SCROLL ANIMATION */
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
+```
